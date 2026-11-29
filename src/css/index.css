@@ -207,9 +207,10 @@
   background: var(--brand-shapes) -39px 0 / 52px 12px no-repeat;
 }
 
-/* The home page has no title, so the square marks where its text starts,
-   hanging in the margin beside the first line like .brand-shape-row. */
-.home-intro .prose > p:first-child {
+/* Home and /now have no title, so the square marks where their text starts,
+   hanging in the margin beside the first line like .brand-shape-row. On /now
+   that's a list: the square keeps to the margin, outside its first bullet. */
+.intro-square .prose > :first-child {
   position: relative;
   /* Nudges the text up to center its first line on the square. */
   top: -1px;
@@ -218,7 +219,7 @@
     content: "";
     position: absolute;
     /* Lands on the same pixel as the first square on /blog (6px, undoing the
-       paragraph's -1px), so it doesn't shift between the two pages. */
+       -1px above), so it doesn't shift between pages. */
     top: 6px;
     translate: 0 0.5px;
     left: -24px;
