@@ -6,7 +6,11 @@ cover_image: ./images/claude-mac/cover.png
 ---
 Two months ago, I bought a Mac Mini and spent the weekend furiously building a small clone of [OpenClaw](https://openclaw.ai/) so I could text with Claude over iMessage.
 
-![claude.png](https://raw.githubusercontent.com/benborgers/www/main/public/posts/claude-mac/claude.png)I've kept updating it since, and I use it every day, for:
+|                                                                                                         |                                                                                                           |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| ![claude.png](https://raw.githubusercontent.com/benborgers/www/main/public/posts/claude-mac/claude.png) | ![claude2.png](https://raw.githubusercontent.com/benborgers/www/main/public/posts/claude-mac/claude2.png) |
+
+I've kept updating it since, and I use it every day, for:
 
 - Reminders
 - Coding in the background
