@@ -7,6 +7,6 @@ cover_image: ./images/now/6.png
 - Moved to San Francisco in August 2026 to work at [Owner](https://owner.com) in-person
 - I now work there as a hybrid software engineer and product manager, focusing on our restaurant websites and AI agent for restaurant owners
 
-_Last updated **November 23, 2026**_
+_Last updated **November 28, 2026**_
 
 _This is a "now page" — [learn more](https://nownownow.com/about)_
