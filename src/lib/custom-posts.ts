@@ -11,6 +11,11 @@ export interface CustomPostInfo {
 
 export const customPosts: CustomPostInfo[] = [
   {
+    id: "point-reyes",
+    title: "Point Reyes Lighthouse",
+    date: new Date("2026-12-06"),
+  },
+  {
     id: "stratton",
     title: "Dorm room polls",
     date: new Date("2026-11-08"),

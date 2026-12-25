@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/layout.astro";
+import PointReyesMap from "../components/point-reyes-map.astro";
+import { getCustomPost } from "../lib/posts";
+import lighthouse from "../images/point-reyes/R0001661.jpg";
+import beach from "../images/point-reyes/R0001611.jpg";
+import trail from "../images/point-reyes/R0001615.jpg";
+import roof from "../images/point-reyes/R0001638.jpg";
+import doorway from "../images/point-reyes/R0001647.jpg";
+import coast from "../images/point-reyes/R0001674.jpg";
+import stairs from "../images/point-reyes/R0001669.jpg";
+import road from "../images/point-reyes/R0001754.jpg";
+
+const post = getCustomPost("point-reyes");
+const rows = [
+  [
+    { src: lighthouse, alt: "The red lantern roof and glass panes of Point Reyes Lighthouse above the Pacific" },
+    { src: trail, alt: "A winding trail across a green headland beneath a circling bird" },
+    { src: stairs, alt: "A steep staircase climbing between golden rocks" },
+  ],
+  [
+    { src: roof, alt: "Sunlight on the water beside a red-tiled roof and a fenced walkway" },
+    "map",
+  ],
+  [
+    { src: coast, alt: "The rocky coastline curving into the distance" },
+    { src: doorway, alt: "Visitors in a sunlit doorway seen from a dark room" },
+    { src: beach, alt: "Waves breaking along a long beach below the bluff" },
+    { src: road, alt: "A car parked beside a country road under pink clouds at dusk" },
+  ],
+] as const;
+---
+
+<Layout title={post.data.title} custom maxWidth="1100px">
+  <header class="redesign max-w-[480px] pt-12 pb-8">
+    <h1 class="brand-shape-row text-gray-950 font-[620]">
+      <span aria-hidden="true" class="brand-shape" />
+      {post.data.title}
+    </h1>
+    {post.data.draft && <p class="font-medium text-brand-red">[draft]</p>}
+    {post.data.date && (
+      <time class="block font-medium text-gray-400">
+        {post.data.date.toLocaleDateString("en-US", {
+          timeZone: "UTC",
+          dateStyle: "long",
+        })}
+      </time>
+    )}
+  </header>
+
+  <div class="grid gap-3 sm:gap-4 pb-16">
+    {rows.map((row) => (
+      <div class="contents sm:grid sm:gap-4 sm:grid-flow-col sm:auto-cols-fr">
+        {row.map((tile) => tile === "map" ? <PointReyesMap /> : (
+          <a href={tile.src.src} target="_blank" class="cursor-zoom-in">
+            <Image
+              src={tile.src}
+              alt={tile.alt}
+              widths={[400, 600, 800, 1100, 1600]}
+              sizes={`(max-width: 639px) 100vw, calc(min(100vw, 1100px) / ${row.length})`}
+              quality={90}
+              loading={tile.src === lighthouse ? "eager" : "lazy"}
+            />
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+</Layout>

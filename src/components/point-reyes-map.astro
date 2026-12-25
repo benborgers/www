@@ -1,0 +1,37 @@
+---
+import coast from "../images/point-reyes/coast.json";
+import relief from "../images/point-reyes/relief.webp";
+---
+
+<a
+  class="max-sm:order-first"
+  href="https://www.google.com/maps/search/?api=1&query=Point+Reyes+Lighthouse%2C+California"
+  target="_blank"
+  aria-label="Open Point Reyes Lighthouse in Google Maps"
+  title="Point Reyes Lighthouse on Google Maps · Coastline: U.S. Census Bureau · Terrain: U.S. Geological Survey via Mapzen"
+>
+  <!-- Census 2024 coastline, 480 units/degree east and 610 south.
+       Point Reyes Lighthouse (37.995621, -123.023215) is at (110, 90). -->
+  <svg viewBox="32 0 480 320" class="block w-full isolate" role="img">
+    <title>Point Reyes Lighthouse, northwest of San Francisco. Coastline: U.S. Census Bureau. Terrain: U.S. Geological Survey via Mapzen.</title>
+    <defs>
+      <clipPath id="shore"><path d={coast} /></clipPath>
+    </defs>
+    <rect width="600" height="320" fill="#c7dee3" />
+    <path d={coast} stroke="#526859" stroke-width="1.5" fill="#f9f4df" />
+    <image href={relief.src} width="600" height="320" clip-path="url(#shore)" class="mix-blend-multiply" opacity=".49" />
+    <g fill="#25362f" font-size="24" font-weight="bold">
+      <text x="59" y="128">Point Reyes</text>
+      <text x="59" y="154">Lighthouse</text>
+      <text x="350" y="235" font-size="15" font-weight="normal" text-anchor="end">San Francisco</text>
+      <circle cx="110" cy="90" r="7" fill="#b53420" stroke="#f9f4df" stroke-width="2.5" />
+    </g>
+  </svg>
+</a>
+
+<style>
+  svg {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size-adjust: none;
+  }
+</style>
